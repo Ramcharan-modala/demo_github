@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Events using addEventListener()</title>
+
+    <style>
+
+        body{
+            text-align:center;
+            font-family:Arial, sans-serif;
+            margin-top:30px;
+        }
+
+        .box{
+            width:250px;
+            height:100px;
+            border:2px solid black;
+            margin:20px auto;
+            line-height:100px;
+            background-color:lightgray;
+            font-weight:bold;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:10px;
+        }
+
+        p{
+            font-size:18px;
+            color:blue;
+            font-weight:bold;
+        }
+
+        hr{
+            margin:30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Mouse Events using addEventListener()</h1>
+
+<hr>
+
+<!-- Click Event -->
+<h2>1. Click Event</h2>
+
+<h3 id="clickText">Click the Button</h3>
+
+<button id="clickBtn">Click Me</button>
+
+<hr>
+
+<!-- Double Click Event -->
+<h2>2. Double Click Event</h2>
+
+<p id="dblText">Double Click Me</p>
+
+<hr>
+
+<!-- Mouse Down & Mouse Up -->
+<h2>3. Mouse Down & Mouse Up</h2>
+
+<div id="pressBox" class="box">
+    Press Mouse Here
+</div>
+
+<hr>
+
+<!-- Mouse Over & Mouse Out -->
+<h2>4. Mouse Over & Mouse Out</h2>
+
+<div id="hoverBox" class="box">
+    Hover Over Me
+</div>
+
+<hr>
+
+<!-- Context Menu -->
+<h2>5. Context Menu Event</h2>
+
+<div id="rightClickBox" class="box">
+    Right Click Here
+</div>
+
+<script>
+
+    // Click Event
+
+    let clickBtn = document.getElementById("clickBtn");
+    let clickText = document.getElementById("clickText");
+
+    clickBtn.addEventListener("click", function(){
+
+        clickText.innerText = "Button Clicked!";
+
+    });
+
+
+
+    // Double Click Event
+
+    let dblText = document.getElementById("dblText");
+
+    dblText.addEventListener("dblclick", function(){
+
+        dblText.style.color = "red";
+        dblText.innerText = "Double Click Detected!";
+
+    });
+
+
+
+    // Mouse Down & Mouse Up
+
+    let pressBox = document.getElementById("pressBox");
+
+    pressBox.addEventListener("mousedown", function(){
+
+        pressBox.style.backgroundColor = "lightblue";
+        pressBox.innerText = "Mouse Button Pressed";
+
+    });
+
+    pressBox.addEventListener("mouseup", function(){
+
+        pressBox.style.backgroundColor = "lightgreen";
+        pressBox.innerText = "Mouse Button Released";
+
+    });
+
+
+
+    // Mouse Over & Mouse Out
+
+    let hoverBox = document.getElementById("hoverBox");
+
+    hoverBox.addEventListener("mouseover", function(){
+
+        hoverBox.style.backgroundColor = "yellow";
+        hoverBox.innerText = "Mouse Over";
+
+    });
+
+    hoverBox.addEventListener("mouseout", function(){
+
+        hoverBox.style.backgroundColor = "lightgray";
+        hoverBox.innerText = "Mouse Out";
+
+    });
+
+
+
+    // Context Menu Event
+
+    let rightClickBox = document.getElementById("rightClickBox");
+
+    rightClickBox.addEventListener("contextmenu", function(event){
+
+        event.preventDefault();
+
+        alert("Right Click Detected!");
+
+    });
+
+</script>
+
+</body>
+</html>

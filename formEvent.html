@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Form Events</title>
+
+    <style>
+
+        body{
+            text-align:center;
+            font-family:Arial, sans-serif;
+            margin-top:30px;
+        }
+
+        input, select{
+            width:250px;
+            padding:8px;
+            margin:10px;
+        }
+
+        button{
+            padding:8px 20px;
+            margin:10px;
+        }
+
+        p{
+            color:blue;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        hr{
+            margin:30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Form Events in JavaScript</h1>
+
+<hr>
+
+<form id="myForm">
+
+    <!-- Input Event -->
+    <h2>1. input Event</h2>
+
+    <input type="text"
+           id="name"
+           placeholder="Type your name">
+
+    <p id="inputMsg"></p>
+
+    <hr>
+
+    <!-- Change Event -->
+    <h2>2. change Event</h2>
+
+    <select id="course">
+
+        <option>Select Course</option>
+        <option>Java</option>
+        <option>Python</option>
+        <option>JavaScript</option>
+
+    </select>
+
+    <p id="changeMsg"></p>
+
+    <hr>
+
+    <!-- Focus & Blur -->
+    <h2>3. focus and blur Events</h2>
+
+    <input type="text"
+           id="email"
+           placeholder="Enter Email">
+
+    <p id="focusBlurMsg"></p>
+
+    <hr>
+
+    <!-- Submit & Reset -->
+    <h2>4. submit and reset Events</h2>
+
+    <button type="submit">Submit</button>
+
+    <button type="reset">Reset</button>
+
+    <p id="formMsg"></p>
+
+</form>
+
+<script>
+
+    // input Event
+
+    let name = document.getElementById("name");
+
+    name.addEventListener("input", function(){
+
+        document.getElementById("inputMsg").innerText =
+        "You Typed : " + name.value;
+
+    });
+
+
+
+    // change Event
+
+    let course = document.getElementById("course");
+
+    course.addEventListener("change", function(){
+
+        document.getElementById("changeMsg").innerText =
+        "Selected Course : " + course.value;
+
+    });
+
+
+
+    // focus Event
+
+    let email = document.getElementById("email");
+
+    email.addEventListener("focus", function(){
+
+        email.style.backgroundColor = "lightyellow";
+
+        document.getElementById("focusBlurMsg").innerText =
+        "Input Field Focused";
+
+    });
+
+
+
+    // blur Event
+
+    email.addEventListener("blur", function(){
+
+        email.style.backgroundColor = "white";
+
+        document.getElementById("focusBlurMsg").innerText =
+        "Input Field Lost Focus";
+
+    });
+
+
+
+    // submit Event
+
+    let form = document.getElementById("myForm");
+
+    form.addEventListener("submit", function(event){
+
+        event.preventDefault();
+
+        document.getElementById("formMsg").innerText =
+        "Form Submitted Successfully";
+
+    });
+
+
+
+    // reset Event
+
+    // reset Event
+
+    form.addEventListener("reset", function(){
+
+        document.getElementById("inputMsg").innerText = "";
+
+        document.getElementById("changeMsg").innerText = "";
+
+        document.getElementById("focusBlurMsg").innerText = "";
+
+        document.getElementById("formMsg").innerText =
+        "Form Reset Successfully";
+
+    });
+
+</script>
+
+</body>
+</html>

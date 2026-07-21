@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Form Validation</title>
+
+    <style>
+
+        body{
+            text-align:center;
+            font-family:Arial, sans-serif;
+            margin-top:30px;
+        }
+
+        input{
+            width:250px;
+            padding:8px;
+            margin:10px;
+        }
+
+        button{
+            padding:8px 20px;
+            margin:10px;
+        }
+
+        p{
+            color:red;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Form Validation</h1>
+
+<form id="myForm">
+
+    <input type="text"
+           id="name"
+           placeholder="Enter Name">
+
+    <br>
+
+    <input type="text"
+           id="email"
+           placeholder="Enter Email">
+
+    <br>
+
+    <input type="password"
+           id="password"
+           placeholder="Enter Password">
+
+    <br>
+
+    <input type="password"
+           id="confirmPassword"
+           placeholder="Confirm Password">
+
+    <br>
+
+    <input type="text"
+           id="mobile"
+           placeholder="Enter Mobile Number">
+
+    <br>
+
+    <button type="submit">
+        Submit
+    </button>
+
+</form>
+
+<p id="message"></p>
+
+<script>
+
+let form = document.getElementById("myForm");
+
+form.addEventListener("submit", function(event){
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let mobile = document.getElementById("mobile").value;
+
+    let message = document.getElementById("message");
+
+
+
+    // Required Field Validation
+
+    if(name==""){
+
+        event.preventDefault();
+
+        message.innerText="Name is Required";
+
+        return;
+
+    }
+
+
+
+    // Email Validation
+
+    if(!email.includes("@")){
+
+        event.preventDefault();
+
+        message.innerText="Enter a Valid Email";
+
+        return;
+
+    }
+
+
+
+    // Password Validation
+
+    if(password.length < 6){
+
+        event.preventDefault();
+
+        message.innerText="Password must be at least 6 characters";
+
+        return;
+
+    }
+
+
+
+    // Confirm Password Validation
+
+    if(password != confirmPassword){
+
+        event.preventDefault();
+
+        message.innerText="Passwords do not Match";
+
+        return;
+
+    }
+
+
+
+    // Number Only Validation
+
+    if(isNaN(mobile)){
+
+        event.preventDefault();
+
+        message.innerText="Mobile Number should contain only Digits";
+
+        return;
+
+    }
+
+
+
+    // Successful Validation
+
+    event.preventDefault();
+
+    message.style.color="green";
+
+    message.innerText="Form Submitted Successfully";
+
+});
+
+</script>
+
+</body>
+</html>

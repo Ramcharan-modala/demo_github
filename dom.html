@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Events</title>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial, sans-serif;
+            margin-top:50px;
+        }
+
+        h3{
+            margin:20px;
+        }
+
+        input{
+            padding:8px;
+            width:250px;
+        }
+
+        button{
+            margin:5px;
+            padding:8px 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>DOM Events</h1>
+
+    <hr>
+
+    <!-- onclick -->
+    <h2>1. onclick</h2>
+
+    <h3 id="clickText">Welcome Students</h3>
+
+    <button onclick="clickEvent()">Click Me</button>
+
+    <hr>
+
+    <!-- ondblclick -->
+    <h2>2. ondblclick</h2>
+
+    <button ondblclick="doubleClickEvent()">
+        Double Click Me
+    </button>
+
+    <hr>
+
+    <!-- onmouseover & onmouseout -->
+    <h2>3. Mouse Events</h2>
+
+    <h3 id="mouseText"
+        onmouseover="mouseOver()"
+        onmouseout="mouseOut()">
+
+        Move Mouse Here
+
+    </h3>
+
+    <hr>
+
+    <!-- oninput -->
+    <h2>4. oninput</h2>
+
+    <input type="text"
+           id="name"
+           placeholder="Type your name"
+           oninput="showInput()">
+
+    <p id="displayName"></p>
+
+    <hr>
+
+    <!-- onchange -->
+    <h2>5. onchange</h2>
+
+    <select id="course" onchange="showCourse()">
+
+        <option>Select Course</option>
+        <option>Java</option>
+        <option>Python</option>
+        <option>JavaScript</option>
+
+    </select>
+
+    <p id="selectedCourse"></p>
+
+    <hr>
+
+    <!-- onkeydown -->
+    <h2>6. onkeydown</h2>
+
+    <input type="text"
+           onkeydown="keyDownEvent()"
+           placeholder="Press any key">
+
+    <p id="keydownMessage"></p>
+
+    <hr>
+
+    <!-- onkeyup -->
+    <h2>7. onkeyup</h2>
+
+    <input type="text"
+           onkeyup="keyUpEvent()"
+           placeholder="Release any key">
+
+    <p id="keyupMessage"></p>
+
+    <hr>
+
+    <script>
+
+        // onclick
+        function clickEvent(){
+
+            document.getElementById("clickText").innerText =
+            "Button Clicked!";
+
+        }
+
+        // ondblclick
+        function doubleClickEvent(){
+
+            alert("Button Double Clicked!");
+
+        }
+
+        // onmouseover
+        function mouseOver(){
+
+            document.getElementById("mouseText").style.color = "red";
+
+        }
+
+        // onmouseout
+        function mouseOut(){
+
+            document.getElementById("mouseText").style.color = "black";
+
+        }
+
+        // oninput
+        function showInput(){
+
+            let name =
+            document.getElementById("name").value;
+
+            document.getElementById("displayName").innerText =
+            "Hello " + name;
+
+        }
+
+        // onchange
+        function showCourse(){
+
+            let course =
+            document.getElementById("course").value;
+
+            document.getElementById("selectedCourse").innerText =
+            "Selected Course : " + course;
+
+        }
+
+        // onkeydown
+        function keyDownEvent(){
+
+            document.getElementById("keydownMessage").innerText =
+            "Key is Pressed";
+
+        }
+
+        // onkeyup
+        function keyUpEvent(){
+
+            document.getElementById("keyupMessage").innerText =
+            "Key Released";
+
+        }
+
+    </script>
+
+</body>
+</html>

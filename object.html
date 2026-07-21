@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Practice</title>
+</head>
+<body>
+
+<script>
+
+// 1. Creating an Object
+const person = {
+    name: "Uma",
+    age: 24,
+    city: "Hyderabad"
+};
+
+console.log(person);
+
+document.write("<hr>");
+document.write("<h2>1. Creating an Object</h2>");
+document.write("Name : " + person.name + "<br>");
+document.write("Age : " + person.age + "<br>");
+document.write("City : " + person.city + "<br>");
+
+
+// 2. Accessing Object Properties
+console.log(person.name);
+console.log(person["age"]);
+
+document.write("<hr>");
+document.write("<h2>2. Accessing Object Properties</h2>");
+document.write("Name : " + person.name + "<br>");
+document.write("Age : " + person["age"] + "<br>");
+
+
+// 3. Updating Property
+person.age = 25;
+
+console.log(person);
+
+document.write("<hr>");
+document.write("<h2>3. Updating Property</h2>");
+document.write("Name : " + person.name + "<br>");
+document.write("Age : " + person.age + "<br>");
+document.write("City : " + person.city + "<br>");
+
+
+// 4. Adding New Property
+person.country = "India";
+
+console.log(person);
+
+document.write("<hr>");
+document.write("<h2>4. Adding New Property</h2>");
+document.write("Name : " + person.name + "<br>");
+document.write("Age : " + person.age + "<br>");
+document.write("City : " + person.city + "<br>");
+document.write("Country : " + person.country + "<br>");
+
+
+// 5. Deleting Property
+delete person.city;
+
+console.log(person);
+
+document.write("<hr>");
+document.write("<h2>5. Deleting Property</h2>");
+document.write("Name : " + person.name + "<br>");
+document.write("Age : " + person.age + "<br>");
+document.write("Country : " + person.country + "<br>");
+
+
+// 6. Number of Properties
+const count = Object.keys(person).length;
+
+console.log(count);
+
+document.write("<hr>");
+document.write("<h2>6. Number of Properties</h2>");
+document.write("Total Properties : " + count + "<br>");
+
+
+// 7. Object.keys()
+console.log(Object.keys(person));
+
+document.write("<hr>");
+document.write("<h2>7. Object.keys()</h2>");
+document.write(Object.keys(person) + "<br>");
+
+
+// 8. Object.values()
+console.log(Object.values(person));
+
+document.write("<hr>");
+document.write("<h2>8. Object.values()</h2>");
+document.write(Object.values(person) + "<br>");
+
+
+// 9. for...in Loop
+document.write("<hr>");
+document.write("<h2>9. for...in Loop</h2>");
+
+for (let key in person) {
+    console.log(key, person[key]);
+    document.write(key + " : " + person[key] + "<br>");
+}
+
+
+// 10. in Operator
+console.log("name" in person);
+console.log("city" in person);
+
+document.write("<hr>");
+document.write("<h2>10. in Operator</h2>");
+document.write("Is 'name' present? : " + ("name" in person) + "<br>");
+document.write("Is 'city' present? : " + ("city" in person) + "<br>");
+
+
+// 11. Object.assign()
+const obj1 = { a: 1, b: 2 };
+const obj2 = { c: 3, d: 4 };
+
+const merged = Object.assign({}, obj1, obj2);
+
+console.log(merged);
+
+document.write("<hr>");
+document.write("<h2>11. Object.assign()</h2>");
+
+for (let key in merged) {
+    document.write(key + " : " + merged[key] + "<br>");
+}
+
+
+// 12. Spread Operator
+const student = {
+    ...person,
+    course: "JavaScript"
+};
+
+console.log(student);
+
+document.write("<hr>");
+document.write("<h2>12. Spread Operator</h2>");
+
+for (let key in student) {
+    document.write(key + " : " + student[key] + "<br>");
+}
+
+
+// 13. Destructuring
+const { name, age, country } = student;
+
+console.log(name, age, country);
+
+document.write("<hr>");
+document.write("<h2>13. Destructuring</h2>");
+document.write("Name : " + name + "<br>");
+document.write("Age : " + age + "<br>");
+document.write("Country : " + country + "<br>");
+
+
+// 14. Nested Object
+const employee = {
+    id: 101,
+    name: "Rahul",
+    address: {
+        city: "Hyderabad",
+        state: "Telangana"
+    }
+};
+
+console.log(employee);
+
+document.write("<hr>");
+document.write("<h2>14. Nested Object</h2>");
+document.write("ID : " + employee.id + "<br>");
+document.write("Name : " + employee.name + "<br>");
+document.write("City : " + employee.address.city + "<br>");
+document.write("State : " + employee.address.state + "<br>");
+
+
+// 15. Optional Chaining
+console.log(employee.company?.name);
+
+document.write("<hr>");
+document.write("<h2>15. Optional Chaining</h2>");
+document.write("Company : " + employee.company?.name + "<br>");
+
+
+// 16. Object.freeze()
+const car = {
+    brand: "Audi",
+    color: "Black"
+};
+
+Object.freeze(car);
+
+car.color = "White";
+
+console.log(car);
+
+document.write("<hr>");
+document.write("<h2>16. Object.freeze()</h2>");
+document.write("Brand : " + car.brand + "<br>");
+document.write("Color : " + car.color + "<br>");
+
+
+// 17. Object.seal()
+const mobile = {
+    brand: "Samsung",
+    price: 30000
+};
+
+Object.seal(mobile);
+
+mobile.price = 35000;
+
+console.log(mobile);
+
+document.write("<hr>");
+document.write("<h2>17. Object.seal()</h2>");
+document.write("Brand : " + mobile.brand + "<br>");
+document.write("Price : " + mobile.price + "<br>");
+
+</script>
+
+</body>
+</html>

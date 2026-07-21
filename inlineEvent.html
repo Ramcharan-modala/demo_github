@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling Methods</title>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial, sans-serif;
+            margin-top:40px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:10px;
+            cursor:pointer;
+        }
+
+        h2{
+            color:darkblue;
+        }
+
+        p{
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        hr{
+            margin:30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Event Handling Methods</h1>
+
+    <hr>
+
+    <!-- 1. Inline Event -->
+    <h2>1. Inline Event</h2>
+
+    <button onclick="inlineEvent()">
+        Click Me
+    </button>
+
+    <p id="inlineText"></p>
+
+    <hr>
+
+    <!-- 2. Event Property -->
+    <h2>2. Event Property</h2>
+
+    <button id="propertyBtn">
+        Click Me
+    </button>
+
+    <p id="propertyText"></p>
+
+    <hr>
+
+    <!-- 3. addEventListener -->
+    <h2>3. addEventListener()</h2>
+
+    <button id="listenerBtn">
+        Click Me
+    </button>
+
+    <p id="listenerText"></p>
+
+    <hr>
+
+    <!-- 4. Multiple Event Listeners -->
+    <h2>4. Multiple Event Listeners</h2>
+
+    <button id="multiBtn">
+        Try Different Events
+    </button>
+
+    <p id="multiText"></p>
+
+    <hr>
+
+    <!-- 5. Comparison -->
+    <h2>5. Comparison of Event Handling Methods</h2>
+
+    <table border="1" align="center" cellpadding="10">
+        <tr>
+            <th>Method</th>
+            <th>Can Add Multiple Events?</th>
+            <th>Easy to Maintain?</th>
+        </tr>
+
+        <tr>
+            <td>Inline Event</td>
+            <td>No</td>
+            <td>No</td>
+        </tr>
+
+        <tr>
+            <td>Event Property</td>
+            <td>No</td>
+            <td>Better</td>
+        </tr>
+
+        <tr>
+            <td>addEventListener()</td>
+            <td>Yes</td>
+            <td>Best</td>
+        </tr>
+
+    </table>
+
+<script>
+
+    // 1. Inline Event
+    function inlineEvent(){
+
+        document.getElementById("inlineText").innerText =
+        "Inline Event Executed";
+
+    }
+
+
+    // 2. Event Property
+
+    document.getElementById("propertyBtn").onclick = function(){
+
+        document.getElementById("propertyText").innerText =
+        "Event Property Executed";
+
+    };
+
+
+    // 3. addEventListener()
+
+    document.getElementById("listenerBtn").addEventListener("click", function(){
+
+        document.getElementById("listenerText").innerText =
+        "addEventListener Executed";
+
+    });
+
+
+    // 4. Multiple Event Listeners
+
+    let btn = document.getElementById("multiBtn");
+
+    btn.addEventListener("click", function(){
+
+        document.getElementById("multiText").innerText =
+        "Button Clicked";
+
+    });
+
+    btn.addEventListener("mouseover", function(){
+
+        btn.style.backgroundColor = "yellow";
+
+    });
+
+    btn.addEventListener("mouseout", function(){
+
+        btn.style.backgroundColor = "";
+
+    });
+
+    btn.addEventListener("dblclick", function(){
+
+        alert("Double Click Event");
+
+    });
+
+</script>
+
+</body>
+</html>

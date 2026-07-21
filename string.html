@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Practice</title>
+</head>
+<body>
+
+<script>
+
+// 1. Creating a String
+const str = "Hello JavaScript";
+
+console.log(str);
+
+document.write("<hr>");
+document.write("<h2>1. Creating a String</h2>");
+document.write(str + "<br>");
+
+
+// 2. String Length
+console.log(str.length);
+
+document.write("<hr>");
+document.write("<h2>2. String Length</h2>");
+document.write("Length : " + str.length + "<br>");
+
+
+// 3. charAt(index)
+console.log(str.charAt(1));
+
+document.write("<hr>");
+document.write("<h2>3. charAt(index)</h2>");
+document.write("Character : " + str.charAt(1) + "<br>");
+
+
+// 4. at(index)
+console.log(str.at(-1));
+
+document.write("<hr>");
+document.write("<h2>4. at(index)</h2>");
+document.write("Character : " + str.at(-1) + "<br>");
+
+
+// 5. slice(start, end)
+console.log(str.slice(0, 5));
+
+document.write("<hr>");
+document.write("<h2>5. slice(start, end)</h2>");
+document.write("Result : " + str.slice(0, 5) + "<br>");
+
+
+// 6. substring(start, end)
+console.log(str.substring(6, 16));
+
+document.write("<hr>");
+document.write("<h2>6. substring(start, end)</h2>");
+document.write("Result : " + str.substring(6, 16) + "<br>");
+
+
+// 7. toUpperCase()
+console.log(str.toUpperCase());
+
+document.write("<hr>");
+document.write("<h2>7. toUpperCase()</h2>");
+document.write(str.toUpperCase() + "<br>");
+
+
+// 8. toLowerCase()
+console.log(str.toLowerCase());
+
+document.write("<hr>");
+document.write("<h2>8. toLowerCase()</h2>");
+document.write(str.toLowerCase() + "<br>");
+
+
+// 9. trim()
+const text = "   JavaScript   ";
+
+console.log(text.trim());
+
+document.write("<hr>");
+document.write("<h2>9. trim()</h2>");
+document.write(text.trim() + "<br>");
+
+
+// 10. trimStart()
+console.log(text.trimStart());
+
+document.write("<hr>");
+document.write("<h2>10. trimStart()</h2>");
+document.write(text.trimStart() + "<br>");
+
+
+// 11. trimEnd()
+console.log(text.trimEnd());
+
+document.write("<hr>");
+document.write("<h2>11. trimEnd()</h2>");
+document.write(text.trimEnd() + "<br>");
+
+
+// 12. replace(oldValue, newValue)
+const msg = "I like Java";
+
+console.log(msg.replace("Java", "JavaScript"));
+
+document.write("<hr>");
+document.write("<h2>12. replace(oldValue, newValue)</h2>");
+document.write(msg.replace("Java", "JavaScript") + "<br>");
+
+
+// 13. replaceAll(oldValue, newValue)
+const sentence = "cat dog cat bird";
+
+console.log(sentence.replaceAll("cat", "lion"));
+
+document.write("<hr>");
+document.write("<h2>13. replaceAll(oldValue, newValue)</h2>");
+document.write(sentence.replaceAll("cat", "lion") + "<br>");
+
+
+// 14. split(separator)
+console.log(str.split(" "));
+
+document.write("<hr>");
+document.write("<h2>14. split(separator)</h2>");
+document.write(str.split(" ") + "<br>");
+
+
+// 15. includes(searchString)
+console.log(str.includes("Java"));
+
+document.write("<hr>");
+document.write("<h2>15. includes(searchString)</h2>");
+document.write("Contains 'Java' : " + str.includes("Java") + "<br>");
+
+
+// 16. startsWith(searchString)
+console.log(str.startsWith("Hello"));
+
+document.write("<hr>");
+document.write("<h2>16. startsWith(searchString)</h2>");
+document.write("Starts with 'Hello' : " + str.startsWith("Hello") + "<br>");
+
+
+// 17. endsWith(searchString)
+console.log(str.endsWith("Script"));
+
+document.write("<hr>");
+document.write("<h2>17. endsWith(searchString)</h2>");
+document.write("Ends with 'Script' : " + str.endsWith("Script") + "<br>");
+
+
+// 18. Template Literals
+const name = "Uma";
+const age = 24;
+
+const output = `My name is ${name} and I am ${age} years old.`;
+
+console.log(output);
+
+document.write("<hr>");
+document.write("<h2>19. Template Literals</h2>");
+document.write(output + "<br>");
+
+</script>
+
+</body>
+</html>

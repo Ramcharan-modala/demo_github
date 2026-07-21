@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Events using addEventListener()</title>
+
+    <style>
+
+        body{
+            text-align:center;
+            font-family:Arial, sans-serif;
+            margin-top:40px;
+        }
+
+        input{
+            width:250px;
+            padding:8px;
+            margin:10px;
+        }
+
+        p{
+            font-size:18px;
+            color:blue;
+            font-weight:bold;
+        }
+
+        hr{
+            margin:30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Keyboard Events using addEventListener()</h1>
+
+<hr>
+
+<!-- Key Down Event -->
+
+<h2>1. keydown Event</h2>
+
+<input type="text"
+       id="input"
+       placeholder="Press any key">
+
+<p id="output"></p>
+
+<hr>
+
+<!-- Key Up Event -->
+
+<h2>2. keyup Event</h2>
+
+<input type="text"
+       id="name"
+       placeholder="Type your name">
+
+<p id="display"></p>
+
+<script>
+
+    // keydown Event
+
+    let input = document.getElementById("input");
+    let output = document.getElementById("output");
+
+    input.addEventListener("keydown", function(event){
+
+        output.innerText =
+        "Key Pressed : " + event.key;
+
+    });
+
+
+
+    // keyup Event
+
+    let nameInput = document.getElementById("name");
+    let display = document.getElementById("display");
+
+    nameInput.addEventListener("keyup", function(){
+
+        display.innerText =
+        "You Typed : " + nameInput.value;
+
+    });
+
+</script>
+
+</body>
+</html>
